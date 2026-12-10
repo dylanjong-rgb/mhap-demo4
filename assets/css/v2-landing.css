@@ -187,8 +187,8 @@
 .lp-plain--grey.lp-photobg { background: var(--future-blue); padding-bottom: clamp(80px, 8vw, 130px); }
 .lp-topics h3 + .lp-trows { margin-bottom: clamp(40px, 4vw, 56px); }
 .lp-trows { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.lp-trow { display: grid; grid-template-columns: minmax(0, 1fr) 72px; min-height: 104px; border-radius: 18px; overflow: hidden; background: #F4F3EE; color: var(--future-blue); transition: background .3s; }
-.lp-trow:hover { background: var(--future-blue-soft); }
+.lp-trow { display: grid; grid-template-columns: minmax(0, 1fr) 72px; min-height: 104px; border-radius: 18px; overflow: hidden; background: #fff; color: var(--future-blue); border: 1px solid var(--future-line); box-shadow: 0 8px 22px rgba(2,33,105,.08); transition: background .3s, box-shadow .3s; }
+.lp-trow:hover { background: var(--future-blue-soft); box-shadow: 0 12px 28px rgba(2,33,105,.14); }
 .lp-trow__body { display: grid; gap: 6px; padding: 20px 26px; }
 .lp-trow__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 16px; font-weight: 700; color: var(--future-ink); }
 .lp-tag { padding: 2px 12px; border-radius: 999px; background: var(--future-blue); color: #fff; font-size: 14px; font-weight: 700; }
@@ -263,15 +263,13 @@
 
 /* Toned background photos: a grey photo multiplied into the section colour, so plain sections get texture
    while text keeps its contrast. The photo sits under the content and moves with the frame parallax. */
-#how-it-works, #contact, #events, .lp-partners { position: relative; isolation: isolate; }
+#how-it-works, #contact, #events { position: relative; isolation: isolate; }
 .lp-duo { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .lp-duo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; opacity: .34; }
 .lp-duo--yellow img { object-position: 50% 40%; opacity: .3; }
 .lp-duo--navy img { mix-blend-mode: luminosity; opacity: .22; }
 .lp-duo--soft { inset: 0 0 auto 0; height: 70%; -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
 .lp-duo--soft img { opacity: .12; }
-.lp-duo--warm { -webkit-mask: linear-gradient(transparent, #000 40%); mask: linear-gradient(transparent, #000 40%); }
-.lp-duo--warm img { opacity: .12; }
 .lp-duo ~ * { position: relative; z-index: 1; }
 
 /* Header slides away while scrolling down; the pinned hero then uses the whole screen. */
