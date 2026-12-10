@@ -21,6 +21,8 @@ let stop=()=>{};
 const leaf=(n,cls)=>`<img class="lp-leaf ${cls}" src="assets/img/leaves/leaf-${String(n).padStart(2,'0')}.webp" alt="" width="200" height="200" decoding="async">`;
 // Leaves that float past while scrolling (different speeds give depth). Decorative.
 const drift=(n,x,y,w,r,speed)=>`<img class="lp-drift" data-speed="${speed}" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg" src="assets/img/leaves/leaf-${String(n).padStart(2,'0')}.webp" alt="" width="200" height="200" loading="lazy" decoding="async">`;
+// Full-section background photo, toned to the section colour (decorative).
+const duo=(slug,cls='')=>`<div class="lp-duo ${cls}" aria-hidden="true">${photo(slug,'',false,'100vw').replace(/alt="[^"]*"/,'alt=""')}</div>`;
 const ghost=(text,cls='')=>`<p class="lp-ghost ${cls}" aria-hidden="true"><span>${esc(text)}</span></p>`;
 const head=(id,word,title,cls='')=>`<header class="lp-head ${cls}"><p class="lp-word lp-up" aria-hidden="true">${esc(word)}</p><h2 id="${id}" class="lp-up"><span class="lp-mark" aria-hidden="true"></span>${esc(title)}</h2></header>`;
 // Tilted photos with a white border that float at their own speed (decorative), after the reference's interview banner.
@@ -90,11 +92,13 @@ function render(){
    </section>
 
    <section class="lp-panel lp-panel--yellow lp-cloud lp-widen" id="how-it-works" aria-labelledby="lp-steps-title">
+    ${duo('event-walk','lp-duo--yellow')}
     ${ghost(L('Healthy Ageing in Action','健康樂齡 · 實踐行動','健康乐龄 · 实践行动'),'lp-ghost--arc')}
     <div class="lp-wrap">${head('lp-steps-title',L('HOW IT WORKS','參與流程','参与流程'),t('future.journey'),'lp-head--center')}<div class="lp-cards">${H.steps()}</div><p class="lp-center lp-up">${more(url('how'),t('tpl.howMore'))}</p></div>
    </section>
 
    <section class="lp-plain lp-arc-next" id="events" aria-labelledby="lp-news-title">
+    ${duo('news-market','lp-duo--soft')}
     <div class="lp-wrap lp-topics">
      <div class="lp-topics__side">${head('lp-news-title',L('NEWS','活動消息','活动消息'),t('tpl.actNews'),'lp-head--cloud')}<p class="lp-actions lp-up">${more(url('activities'),t('tpl.allActivities'))}${more(url('news'),t('tpl.allNews'))}</p><figure class="lp-frame lp-side-photo lp-up" aria-hidden="true">${photo('event-taichi','',false,'(min-width: 1024px) 30vw, 100vw')}</figure></div>
      <div>
@@ -105,6 +109,7 @@ function render(){
    </section>
 
    <section class="lp-cta lp-cloud lp-widen" id="contact" aria-labelledby="lp-talk-title">
+    ${duo('news-friends','lp-duo--navy')}
     ${ghost(L("Let's talk",'與我們聯絡','与我们联络'),'lp-ghost--talk')}
     <div class="lp-wrap lp-cta__cards">
      <div class="lp-cta__card lp-up"><p class="lp-cta__word" aria-hidden="true">${esc(L('CONTACT','聯絡我們','联络我们'))}</p><h2 id="lp-talk-title">${esc(t('future.contact'))}</h2><p>${esc(t('future.contactText'))}</p><button type="button" class="lp-pill lp-pill--solid" data-contact>${esc(t('pro.contact'))}${arrow()}</button></div>
@@ -112,7 +117,7 @@ function render(){
     </div>
    </section>
 
-   <div class="lp-partners lp-arc-next">${partnersSection().replace('<p class="section-word" aria-hidden="true">TRUST · PARTNERS</p>',`<p class="lp-word" aria-hidden="true">${esc(L('PARTNERS','合作夥伴','合作伙伴'))}</p>`)}</div>
+   <div class="lp-partners lp-arc-next">${duo('topic-community','lp-duo--warm')}${partnersSection().replace('<p class="section-word" aria-hidden="true">TRUST · PARTNERS</p>',`<p class="lp-word" aria-hidden="true">${esc(L('PARTNERS','合作夥伴','合作伙伴'))}</p>`)}</div>
    <section class="lp-ds" id="design-system" aria-labelledby="lp-ds-title">
     <div class="lp-wrap">
      ${head('lp-ds-title',L('DESIGN SYSTEM','設計系統','设计系统'),L('The basics behind this page','本頁的基礎設計規範','本页的基础设计规范'))}
