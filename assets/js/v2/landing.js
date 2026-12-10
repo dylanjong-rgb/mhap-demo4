@@ -115,7 +115,7 @@ function render(){
    </section>
 
    <div class="lp-partners lp-arc-next">${partnersSection().replace('<p class="section-word" aria-hidden="true">TRUST · PARTNERS</p>',`<p class="lp-word" aria-hidden="true">${esc(L('PARTNERS','合作夥伴','合作伙伴'))}</p>`)}</div>
-   <section class="lp-ds" id="design-system" aria-labelledby="lp-ds-title">
+   <section class="lp-ds" id="design-system" aria-labelledby="lp-ds-title" hidden>
     <div class="lp-wrap">
      ${head('lp-ds-title',L('DESIGN SYSTEM','設計系統','设计系统'),L('The basics behind this page','本頁的基礎設計規範','本页的基础设计规范'))}
      <div class="lp-ds__grid">
