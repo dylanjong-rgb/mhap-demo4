@@ -23,7 +23,6 @@ const leaf=(n,cls)=>`<img class="lp-leaf ${cls}" src="assets/img/leaves/leaf-${S
 const drift=(n,x,y,w,r,speed)=>`<img class="lp-drift" data-speed="${speed}" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg" src="assets/img/leaves/leaf-${String(n).padStart(2,'0')}.webp" alt="" width="200" height="200" loading="lazy" decoding="async">`;
 // Full-section background photo, toned to the section colour (decorative).
 const duo=(slug,cls='')=>`<div class="lp-duo ${cls}" aria-hidden="true">${photo(slug,'',false,'100vw').replace(/alt="[^"]*"/,'alt=""')}</div>`;
-const ghost=(text,cls='')=>`<p class="lp-ghost ${cls}" aria-hidden="true"><span>${esc(text)}</span></p>`;
 const head=(id,word,title,cls='')=>`<header class="lp-head ${cls}"><p class="lp-word lp-up" aria-hidden="true">${esc(word)}</p><h2 id="${id}" class="lp-up"><span class="lp-mark" aria-hidden="true"></span>${esc(title)}</h2></header>`;
 // Tilted photos with a white border that float at their own speed (decorative), after the reference's interview banner.
 const polaroid=(slug,x,y,w,r,speed)=>`<img class="lp-drift lp-polaroid" data-speed="${speed}" style="--x:${x}%;--y:${y}%;--w:${w}px;--r:${r}deg" src="assets/img/${slug}-800.webp" alt="" width="800" height="600" loading="lazy" decoding="async">`;
@@ -93,7 +92,6 @@ function render(){
 
    <section class="lp-panel lp-panel--yellow lp-cloud lp-widen" id="how-it-works" aria-labelledby="lp-steps-title">
     ${duo('event-walk','lp-duo--yellow')}
-    ${ghost(L('Healthy Ageing in Action','健康樂齡 · 實踐行動','健康乐龄 · 实践行动'),'lp-ghost--arc')}
     <div class="lp-wrap">${head('lp-steps-title',L('HOW IT WORKS','參與流程','参与流程'),t('future.journey'),'lp-head--center')}<div class="lp-cards">${H.steps()}</div><p class="lp-center lp-up">${more(url('how'),t('tpl.howMore'))}</p></div>
    </section>
 
@@ -110,7 +108,6 @@ function render(){
 
    <section class="lp-cta lp-cloud lp-widen" id="contact" aria-labelledby="lp-talk-title">
     ${duo('news-friends','lp-duo--navy')}
-    ${ghost(L("Let's talk",'與我們聯絡','与我们联络'),'lp-ghost--talk')}
     <div class="lp-wrap lp-cta__cards">
      <div class="lp-cta__card lp-up"><p class="lp-cta__word" aria-hidden="true">${esc(L('CONTACT','聯絡我們','联络我们'))}</p><h2 id="lp-talk-title">${esc(t('future.contact'))}</h2><p>${esc(t('future.contactText'))}</p><button type="button" class="lp-pill lp-pill--solid" data-contact>${esc(t('pro.contact'))}${arrow()}</button></div>
      <div class="lp-cta__card lp-up" id="community-partners" style="--d:.15s"><p class="lp-cta__word" aria-hidden="true">${esc(L('WORK WITH US','與我們合作','与我们合作'))}</p><h2>${esc(t('tpl.partnersBand'))}</h2><p>${esc(t('tpl.partnersBandText'))}</p>${more(url('page',{id:'working'}),t('sub.working'),'lp-pill--solid')}</div>
@@ -211,7 +208,7 @@ function start(){
 
  // Scroll-linked motion from one rAF: outlined words slide, photos drift inside their frames,
  // colour panels widen to full width, floating leaves rise at their own speed.
- const ghosts=[...lp.querySelectorAll('.lp-ghost')], frames=[...lp.querySelectorAll('.lp-frame')];
+ const frames=[...lp.querySelectorAll('.lp-frame')];
  const widen=[...lp.querySelectorAll('.lp-widen')], drifts=[...lp.querySelectorAll('.lp-drift')];
  const prog=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return Math.max(-.2,Math.min(1.2,(vh-r.top)/(vh+r.height)));};
  let raf=0;
@@ -219,7 +216,6 @@ function start(){
   if(reduced.matches)return;
   const vh=innerHeight;
   hero.style.setProperty('--cover',Math.min(Math.max(scrollY/vh,0),1).toFixed(3));
-  ghosts.forEach((g,i)=>g.style.setProperty('--shift',`${((prog(g)-.5)*(i%2?24:-24)).toFixed(2)}vw`));
   frames.forEach(f=>f.style.setProperty('--py',`${((prog(f)-.5)*-14).toFixed(2)}%`));
   widen.forEach(w=>{const r=w.getBoundingClientRect();w.style.setProperty('--wide',Math.max(0,Math.min(1,(vh-r.top)/(vh*.6))).toFixed(3));});
   drifts.forEach(d=>d.style.setProperty('--dy',`${((prog(d.parentElement)-.5)*-260*d.dataset.speed).toFixed(1)}px`));
