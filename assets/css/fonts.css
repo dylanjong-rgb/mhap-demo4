@@ -1,0 +1,4 @@
+/* HKJC corporate website heading typeface; local design preview. */
+@font-face { font-family: "Chromatica"; src: url("../fonts/chromatica-500.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chromatica"; src: url("../fonts/chromatica-700.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chromatica"; src: url("../fonts/chromatica-900.ttf") format("truetype"); font-weight: 900; font-style: normal; font-display: swap; }

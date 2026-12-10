@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Living Well - design tokens (v2: clean, simple, comfortable)
+   Visual reference: osaka-everycare-home-etna.com - white space, JC blue and yellow, HKJC-reference typography, square photos, hairline borders.
+   HKJC reference palette; yellow is paired with navy text.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour primitives ------------------------------------------------ */
+  --jc-blue: #022169;
+  --jc-blue-hover: #1C3B8B;
+  --jc-bright-blue: #054AE8;
+  --jc-yellow: #FECF13;
+  --jc-yellow-hover: #FED948;
+  --jc-blue-tint: #F5F6FA;
+  --jc-highlight: radial-gradient(46.09% 49.96% at 12.67% 0%, #054AE8 0%, #022169 100%);
+  --jc-highlight-mobile: radial-gradient(131.36% 49.96% at 12.67% 0%, #054AE8 0%, #022169 100%);
+  --jc-highlight-text: linear-gradient(135deg, #054AE8 0%, #022169 75%);
+  --white:     #FEFEFC;
+  --grey-50:   #F5F5F3;
+  --grey-200:  #E3E3E0;
+  --grey-500:  #8A8A8A;     /* input borders: 3.2:1 */
+  --grey-700:  #5C5C5C;     /* muted text: 6.7:1 on white */
+  --ink:       #2B2B2B;     /* 14.2:1 on white */
+  --charcoal:  #333333;
+
+  /* ---- Semantic colour -------------------------------------------------- */
+  --color-primary: var(--jc-blue);
+  --color-primary-hover: var(--jc-blue-hover);
+  --color-on-primary: #FFFFFF;
+  --color-accent: var(--jc-yellow);
+  --color-accent-strong: var(--jc-blue);
+  --color-accent-soft: var(--jc-blue-tint);
+  --color-bg: var(--white);
+  --color-surface: var(--white);
+  --color-surface-tint: var(--jc-blue-tint);
+  --color-text: var(--ink);
+  --color-text-muted: var(--grey-700);
+  --color-border: var(--grey-200);
+  --color-border-strong: var(--grey-500);
+  --color-success: #1D6B3A;
+  --color-warning: #8A5A00;
+  --color-error: #B3261E;
+  --color-focus: var(--jc-blue);
+  --color-focus-on-dark: var(--jc-yellow);
+  --color-watermark: #E9EDF6;   /* decorative background type only */
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-display: "Chromatica", "Noto Sans HK", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: "Red Hat Text", "Noto Sans HK", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+  --weight-display: 900;
+  --text-display: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+  --text-h1: clamp(2.125rem, 1.5rem + 2.2vw, 3.125rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  --text-h3: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem);
+  --text-h4: 1.25rem;
+  --text-body-lg: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
+  --text-body: 1.125rem;       /* 18px minimum body size for older readers */
+  --text-small: 1rem;
+  --text-caption: 0.9375rem;
+
+  --leading-tight: 1.13;
+  --leading-snug: 1.45;
+  --leading-body: 1.85;
+  --tracking-display: 0;
+
+  /* ---- Spacing (4px base) ----------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 7rem;
+  --section-gap: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* ---- Shape: one documented rule ---------------------------------------
+     Photos and cards are square (0). Buttons, filters and language switch are
+     pills. Arrow links use a round yellow dot. Inputs and dialogs use 6px.  */
+  --radius-pill: 999px;
+  --radius-card: 0;
+  --radius-input: 6px;
+  --radius-organic: 0;
+
+  /* ---- Elevation: almost none - hairlines do the work -------------------- */
+  --shadow-sm: none;
+  --shadow-md: 0 12px 32px rgb(43 43 43 / 0.08);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container: 1240px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --target-min: 48px;
+
+  /* ---- Motion (calm, short) -------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 300ms;
+
+  /* ---- Layers ----------------------------------------------------------- */
+  --z-header: 50;
+  --z-dialog: 100;
+}
+
+:lang(zh-Hans) {
+  --font-display: "Chromatica", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Red Hat Text", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+/* Chinese reads better with more line height; display tracking stays open */
+:lang(zh) {
+  --leading-tight: 1.5;
+  --leading-snug: 1.6;
+  --leading-body: 2;
+  --tracking-display: 0;
+  --weight-display: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur: 0ms; }
+}
