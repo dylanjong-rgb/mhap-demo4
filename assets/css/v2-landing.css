@@ -142,8 +142,8 @@
 .lp-word { margin: 0 0 6px; font: 900 clamp(44px, 5.6vw, 92px)/1 var(--font-display); letter-spacing: .03em; color: var(--future-blue); }
 :lang(zh) .lp-word { font-family: var(--font-body); font-size: clamp(38px, 4.4vw, 72px); letter-spacing: .12em; line-height: 1.15; }
 .lp-panel--navy .lp-word, .lp-word--light { color: #fff; }
-.lp h2 .lp-mark { margin-right: .4em; }
-.lp-head h2, .lp-about h2, .lp-banner h2 { font-size: clamp(22px, 2vw, 30px); line-height: 1.4; }
+.lp h2 .lp-mark, .lp-head h1 .lp-mark { margin-right: .4em; }
+.lp-head h2, .lp-head h1, .lp-about h2, .lp-banner h2 { font-size: clamp(22px, 2vw, 30px); line-height: 1.4; }
 .lp-mark { display: inline-block; position: relative; width: 22px; height: 16px; vertical-align: .05em; }
 .lp-mark::before, .lp-mark::after { content: ""; position: absolute; bottom: 0; width: 8px; height: 15px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
 .lp-mark::before { left: 1px; background: var(--future-green, #49AF34); transform: rotate(-24deg); }
@@ -271,6 +271,13 @@
 .lp-duo--soft { inset: 0 0 auto 0; height: 70%; -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
 .lp-duo--soft img { opacity: .12; }
 .lp-duo ~ * { position: relative; z-index: 1; }
+
+/* Design system page: a back button, then the design system section. */
+.lp-dsp { padding-bottom: 40px; }
+.lp-dsp__back { padding-top: clamp(24px, 3vw, 44px); }
+.lp-dsp .lp-ds { border-top: 0; padding-top: clamp(20px, 3vw, 40px); }
+.lp-dsp .lp-up { opacity: 1; transform: none; }
+.lp-pill--back .arrow { order: -1; transform: scaleX(-1); }
 
 /* Header slides away while scrolling down; the pinned hero then uses the whole screen. */
 .landing-demo #site-top { transition: transform .4s var(--lp-ease); }

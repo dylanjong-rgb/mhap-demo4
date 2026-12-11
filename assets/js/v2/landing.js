@@ -33,7 +33,49 @@ const trow=(href,d,tag,title,meta='')=>`<li class="lp-up"><a class="lp-trow" hre
 const eventRow=item=>trow(detail(item),item.date,t('topic.'+item.topic),tx(item.title),time(item.time));
 const newsRow=item=>trow(detail(item),item.date,L('Project update','計劃消息','计划消息'),tx(item.title));
 
+// Design system (basic). Shown on its own page (design-system page, opened from the footer), not on the homepage.
+const dsSection=()=>`
+   <section class="lp-ds" id="design-system" aria-labelledby="lp-ds-title">
+    <div class="lp-wrap">
+     ${head('lp-ds-title',L('DESIGN SYSTEM','設計系統','设计系统'),L('The basics behind this page','本頁的基礎設計規範','本页的基础设计规范'))}
+     <div class="lp-ds__grid">
+      <div class="lp-ds__block lp-ds__block--wide"><h3>${esc(L('Colour','顏色','颜色'))}</h3><ul class="lp-ds__swatches">${[
+        ['--future-blue',L('Navy · primary','深藍 · 主色','深蓝 · 主色')],['--future-yellow',L('Yellow · accent','黃色 · 強調','黄色 · 强调')],['--lp-gold',L('Ginkgo gold','銀杏金','银杏金')],
+        ['--future-green-text',L('Green · labels','綠色 · 標籤','绿色 · 标签')],['--future-ink',L('Ink · body text','墨色 · 內文','墨色 · 正文')],['--future-cream',L('Cream · surface','米色 · 底色','米色 · 底色')],
+        ['--future-blue-soft',L('Soft blue · hover','淺藍 · 懸停','浅蓝 · 悬停')],['--lp-warm',L('Warm grey · panel','暖灰 · 面板','暖灰 · 面板')]
+       ].map(([v,n])=>`<li><span class="lp-ds__chip" style="background:var(${v})"></span><strong>${esc(n)}</strong><code data-token="${v}">${v}</code></li>`).join('')}</ul></div>
+      <div class="lp-ds__block lp-ds__block--wide"><h3>${esc(L('Type','字體','字体'))}</h3><div class="lp-ds__type">
+        <div><p class="lp-word" aria-hidden="true">${esc(L('ABOUT','關於我們','关于我们'))}</p><code>${esc(L('Section word · 44–92px','段落大字 · 44–92px','段落大字 · 44–92px'))}</code></div>
+        <div><p class="lp-ds__h1">${esc(t('future.line1'))}</p><code>H1 · 40–132px</code></div>
+        <div><p class="lp-ds__h2"><span class="lp-mark" aria-hidden="true"></span>${esc(t('future.experts'))}</p><code>H2 · 22–30px</code></div>
+        <div><p class="lp-lead">${esc(L('Body text stays large and calm for older readers.','內文保持大字、舒適，方便長者閱讀。','正文保持大字、舒适，方便长者阅读。'))}</p><code>${esc(L('Body · 19–24px, line height 1.8','內文 · 19–24px，行高 1.8','正文 · 19–24px，行高 1.8'))}</code></div>
+      </div></div>
+      <div class="lp-ds__block"><h3>${esc(L('Buttons','按鈕','按钮'))}</h3><div class="lp-ds__row"><button type="button" class="lp-pill">${esc(L('Outline','描邊','描边'))}${arrow()}</button><button type="button" class="lp-pill lp-pill--solid">${esc(L('Solid','實色','实色'))}${arrow()}</button></div><div class="lp-ds__row lp-ds__row--navy"><button type="button" class="lp-pill lp-pill--light">${esc(L('On navy','深藍底','深蓝底'))}${arrow()}</button><button type="button" class="lp-pill lp-pill--hero">${esc(L('Hero','首屏','首屏'))}${arrow()}</button></div><p class="lp-ds__note">${esc(L('56px tall, pill shape; on hover the fill changes and the arrow moves.','高 56px、膠囊形；懸停時換底色，箭頭移動。','高 56px、胶囊形；悬停时换底色，箭头移动。'))}</p></div>
+      <div class="lp-ds__block"><h3>${esc(L('Labels and marks','標籤與標記','标签与标记'))}</h3><div class="lp-ds__row"><span class="lp-badge">${esc(L('Latest','最新','最新'))}</span><span class="lp-tag">${esc(L('Project update','計劃消息','计划消息'))}</span><span class="lp-mark" aria-hidden="true"></span>${leaf(2,'lp-ds__leaf')}</div><p class="lp-ds__note">${esc(L('Two-leaf mark before every heading; ginkgo leaves as the only decoration.','每個標題前有雙葉標記；裝飾只用銀杏葉。','每个标题前有双叶标记；装饰只用银杏叶。'))}</p></div>
+      <div class="lp-ds__block"><h3>${esc(L('Shapes','形狀','形状'))}</h3><div class="lp-ds__row lp-ds__shapes"><span class="lp-ds__shape lp-ds__shape--card"></span><span class="lp-ds__shape lp-ds__shape--frame"></span><span class="lp-ds__shape lp-ds__shape--arc"></span><span class="lp-ds__shape lp-ds__shape--pill"></span></div><p class="lp-ds__note">${esc(L('Cards 18–28px corners, photo frames with one large corner, arc bands, pill buttons.','卡片圓角 18–28px，相框有一個大圓角，弧形色帶，膠囊按鈕。','卡片圆角 18–28px，相框有一个大圆角，弧形色带，胶囊按钮。'))}</p></div>
+      <div class="lp-ds__block"><h3>${esc(L('Motion','動態','动态'))}</h3><ul class="lp-ds__list">${[
+        L('Text and cards rise in once (1s).','文字與卡片升起一次（1 秒）。','文字与卡片升起一次（1 秒）。'),
+        L('Photos drift slightly inside their frames.','照片在框內輕微移動。','照片在框内轻微移动。'),
+        L('Colour bands widen to full width.','色帶展開至全寬。','色带展开至全宽。'),
+        L('All motion stops with “reduce motion”.','開啟「減少動態」時全部停止。','开启“减少动态”时全部停止。')
+       ].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+     </div>
+    </div>
+   </section>`.replace('<h2 id="lp-ds-title"','<h1 id="lp-ds-title"').replace(/(<h1 id="lp-ds-title"[\s\S]*?)<\/h2>/,'$1</h1>');
+
+// The homepage and the design system page link to each other; both keep the chosen language.
+const DS=document.body.classList.contains('lp-dspage');
+const page=f=>{const l=new URL(location.href).searchParams.get('lang');return l?`${f}?lang=${l}`:f;};
+const pageLinks=()=>{const {home,ds}=document.body.dataset;
+ const d=document.querySelector('#site-footer a[href*="v2-design-system"]');if(d){d.href=page(ds);d.dataset.go='';}
+ document.querySelectorAll('#site-top .head-brand, #site-footer .brand').forEach(a=>{a.href=page(home);a.dataset.go='';});};
+
 function render(){
+ if(DS){stop();
+  document.title=L('Design system | MHAP','設計系統 | MHAP','设计系统 | MHAP');
+  root.innerHTML=`<div class="lp lp-dsp" id="lp"><div class="lp-wrap lp-dsp__back"><a class="lp-pill lp-pill--back" data-go href="${page(document.body.dataset.home)}">${arrow()}${esc(L('Back to homepage','返回主頁','返回主页'))}</a></div>${dsSection()}</div>
+ <button type="button" class="lp-top" data-top><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg><span>${esc(t('future.backTop'))}</span></button>`;
+  pageLinks();stop=start();return;}
  stop();
  document.title=L('MHAP | Healthy Ageing in Action','MHAP | 健康樂齡 · 實踐行動','MHAP | 健康乐龄 · 实践行动');
  const news=H.latest(4), top=news[0];
@@ -115,36 +157,10 @@ function render(){
    </section>
 
    <div class="lp-partners lp-arc-next">${partnersSection().replace('<p class="section-word" aria-hidden="true">TRUST · PARTNERS</p>',`<p class="lp-word" aria-hidden="true">${esc(L('PARTNERS','合作夥伴','合作伙伴'))}</p>`)}</div>
-   <section class="lp-ds" id="design-system" aria-labelledby="lp-ds-title" hidden>
-    <div class="lp-wrap">
-     ${head('lp-ds-title',L('DESIGN SYSTEM','設計系統','设计系统'),L('The basics behind this page','本頁的基礎設計規範','本页的基础设计规范'))}
-     <div class="lp-ds__grid">
-      <div class="lp-ds__block lp-ds__block--wide"><h3>${esc(L('Colour','顏色','颜色'))}</h3><ul class="lp-ds__swatches">${[
-        ['--future-blue',L('Navy · primary','深藍 · 主色','深蓝 · 主色')],['--future-yellow',L('Yellow · accent','黃色 · 強調','黄色 · 强调')],['--lp-gold',L('Ginkgo gold','銀杏金','银杏金')],
-        ['--future-green-text',L('Green · labels','綠色 · 標籤','绿色 · 标签')],['--future-ink',L('Ink · body text','墨色 · 內文','墨色 · 正文')],['--future-cream',L('Cream · surface','米色 · 底色','米色 · 底色')],
-        ['--future-blue-soft',L('Soft blue · hover','淺藍 · 懸停','浅蓝 · 悬停')],['--lp-warm',L('Warm grey · panel','暖灰 · 面板','暖灰 · 面板')]
-       ].map(([v,n])=>`<li><span class="lp-ds__chip" style="background:var(${v})"></span><strong>${esc(n)}</strong><code data-token="${v}">${v}</code></li>`).join('')}</ul></div>
-      <div class="lp-ds__block lp-ds__block--wide"><h3>${esc(L('Type','字體','字体'))}</h3><div class="lp-ds__type">
-        <div><p class="lp-word" aria-hidden="true">${esc(L('ABOUT','關於我們','关于我们'))}</p><code>${esc(L('Section word · 44–92px','段落大字 · 44–92px','段落大字 · 44–92px'))}</code></div>
-        <div><p class="lp-ds__h1">${esc(t('future.line1'))}</p><code>H1 · 40–132px</code></div>
-        <div><p class="lp-ds__h2"><span class="lp-mark" aria-hidden="true"></span>${esc(t('future.experts'))}</p><code>H2 · 22–30px</code></div>
-        <div><p class="lp-lead">${esc(L('Body text stays large and calm for older readers.','內文保持大字、舒適，方便長者閱讀。','正文保持大字、舒适，方便长者阅读。'))}</p><code>${esc(L('Body · 19–24px, line height 1.8','內文 · 19–24px，行高 1.8','正文 · 19–24px，行高 1.8'))}</code></div>
-      </div></div>
-      <div class="lp-ds__block"><h3>${esc(L('Buttons','按鈕','按钮'))}</h3><div class="lp-ds__row"><button type="button" class="lp-pill">${esc(L('Outline','描邊','描边'))}${arrow()}</button><button type="button" class="lp-pill lp-pill--solid">${esc(L('Solid','實色','实色'))}${arrow()}</button></div><div class="lp-ds__row lp-ds__row--navy"><button type="button" class="lp-pill lp-pill--light">${esc(L('On navy','深藍底','深蓝底'))}${arrow()}</button><button type="button" class="lp-pill lp-pill--hero">${esc(L('Hero','首屏','首屏'))}${arrow()}</button></div><p class="lp-ds__note">${esc(L('56px tall, pill shape; on hover the fill changes and the arrow moves.','高 56px、膠囊形；懸停時換底色，箭頭移動。','高 56px、胶囊形；悬停时换底色，箭头移动。'))}</p></div>
-      <div class="lp-ds__block"><h3>${esc(L('Labels and marks','標籤與標記','标签与标记'))}</h3><div class="lp-ds__row"><span class="lp-badge">${esc(L('Latest','最新','最新'))}</span><span class="lp-tag">${esc(L('Project update','計劃消息','计划消息'))}</span><span class="lp-mark" aria-hidden="true"></span>${leaf(2,'lp-ds__leaf')}</div><p class="lp-ds__note">${esc(L('Two-leaf mark before every heading; ginkgo leaves as the only decoration.','每個標題前有雙葉標記；裝飾只用銀杏葉。','每个标题前有双叶标记；装饰只用银杏叶。'))}</p></div>
-      <div class="lp-ds__block"><h3>${esc(L('Shapes','形狀','形状'))}</h3><div class="lp-ds__row lp-ds__shapes"><span class="lp-ds__shape lp-ds__shape--card"></span><span class="lp-ds__shape lp-ds__shape--frame"></span><span class="lp-ds__shape lp-ds__shape--arc"></span><span class="lp-ds__shape lp-ds__shape--pill"></span></div><p class="lp-ds__note">${esc(L('Cards 18–28px corners, photo frames with one large corner, arc bands, pill buttons.','卡片圓角 18–28px，相框有一個大圓角，弧形色帶，膠囊按鈕。','卡片圆角 18–28px，相框有一个大圆角，弧形色带，胶囊按钮。'))}</p></div>
-      <div class="lp-ds__block"><h3>${esc(L('Motion','動態','动态'))}</h3><ul class="lp-ds__list">${[
-        L('Text and cards rise in once (1s).','文字與卡片升起一次（1 秒）。','文字与卡片升起一次（1 秒）。'),
-        L('Photos drift slightly inside their frames.','照片在框內輕微移動。','照片在框内轻微移动。'),
-        L('Colour bands widen to full width.','色帶展開至全寬。','色带展开至全宽。'),
-        L('All motion stops with “reduce motion”.','開啟「減少動態」時全部停止。','开启“减少动态”时全部停止。')
-       ].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-     </div>
-    </div>
-   </section>
   </div>
  </div>
  <button type="button" class="lp-top" data-top><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-right"></use></svg><span>${esc(t('future.backTop'))}</span></button>`;
+ pageLinks();
  stop=start();
 }
 
@@ -158,8 +174,8 @@ function start(){
 
  // Muted background video: plays at once, never by itself with reduced motion; pausable at any time.
  let paused=reduced.matches;
- const sync=()=>{btn.setAttribute('aria-pressed',String(paused));btn.setAttribute('aria-label',paused?L('Play background video','播放背景影片','播放背景影片'):L('Pause background video','暫停背景影片','暂停背景影片'));if(paused||document.hidden)video.pause();else video.play().catch(()=>{});};
- btn.addEventListener('click',()=>{paused=!paused;sync();},on);
+ const sync=()=>{if(!video)return;btn.setAttribute('aria-pressed',String(paused));btn.setAttribute('aria-label',paused?L('Play background video','播放背景影片','播放背景影片'):L('Pause background video','暫停背景影片','暂停背景影片'));if(paused||document.hidden)video.pause();else video.play().catch(()=>{});};
+ btn?.addEventListener('click',()=>{paused=!paused;sync();},on);
  document.addEventListener('visibilitychange',sync,on);
  sync();
  // Gentle opening: the frame widens from a smaller rounded card to its place, the headline rises.
@@ -167,7 +183,7 @@ function start(){
 
  // Homepage-only demo (user, 2026-12-10): links and forms keep their hover states but do not leave the page;
  // only links to a place on this page (#…) still work. Buttons (language, video, contact) work as usual.
- document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!a.getAttribute('href').startsWith('#'))e.preventDefault();},{capture:true,...on});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!a.getAttribute('href').startsWith('#')&&!a.hasAttribute('data-go'))e.preventDefault();},{capture:true,...on});
  document.addEventListener('submit',e=>e.preventDefault(),{capture:true,...on});
  // Desktop menu: each sub-menu drops down on mouse hover (click and keyboard still work as before).
  let navTimer=0;
@@ -183,7 +199,7 @@ function start(){
  const top=document.querySelector('.lp-top');
  const showTop=()=>top.classList.toggle('is-on',scrollY>innerHeight*.8);
  addEventListener('scroll',showTop,{passive:true,...on});showTop();
- top.addEventListener('click',()=>{scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});const h=document.getElementById('lp-title');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});},on);
+ top.addEventListener('click',()=>{scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});const h=document.getElementById('lp-title')||document.getElementById('lp-ds-title');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});},on);
  // Header hides while scrolling down (page goes full screen) and comes back after a small scroll up.
  // It stays while the keyboard focus is inside it, and is always shown near the top.
  const siteTop=document.getElementById('site-top');let lastY=scrollY,upBy=0;
@@ -204,7 +220,7 @@ function start(){
  // Count-up figures.
  const nums=[...lp.querySelectorAll('[data-count]')];
  const so=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;so.disconnect();if(reduced.matches)return;const t0=performance.now();const step=now=>{const p=Math.min((now-t0)/1500,1),e=1-Math.pow(1-p,3);nums.forEach(n=>{n.textContent=String(Math.round(n.dataset.count*e));});if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);},{threshold:.4});
- so.observe(lp.querySelector('.lp-stats'));
+ const stats=lp.querySelector('.lp-stats');if(stats)so.observe(stats);
 
  // Scroll-linked motion from one rAF: outlined words slide, photos drift inside their frames,
  // colour panels widen to full width, floating leaves rise at their own speed.
@@ -215,14 +231,14 @@ function start(){
  const onScroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
   if(reduced.matches)return;
   const vh=innerHeight;
-  hero.style.setProperty('--cover',Math.min(Math.max(scrollY/vh,0),1).toFixed(3));
+  hero?.style.setProperty('--cover',Math.min(Math.max(scrollY/vh,0),1).toFixed(3));
   frames.forEach(f=>f.style.setProperty('--py',`${((prog(f)-.5)*-14).toFixed(2)}%`));
   widen.forEach(w=>{const r=w.getBoundingClientRect();w.style.setProperty('--wide',Math.max(0,Math.min(1,(vh-r.top)/(vh*.6))).toFixed(3));});
   drifts.forEach(d=>d.style.setProperty('--dy',`${((prog(d.parentElement)-.5)*-260*d.dataset.speed).toFixed(1)}px`));
  });};
  addEventListener('scroll',onScroll,{passive:true,...on});addEventListener('resize',onScroll,on);onScroll();
  reduced.addEventListener('change',()=>{paused=reduced.matches;sync();onScroll();},on);
- return ()=>{document.documentElement.classList.remove('lp-hdr-off');ac.abort();io.disconnect();so.disconnect();video.pause();};
+ return ()=>{document.documentElement.classList.remove('lp-hdr-off');ac.abort();io.disconnect();so.disconnect();video?.pause();};
 }
 
 boot(render);
