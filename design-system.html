@@ -20,6 +20,10 @@
   <link rel="stylesheet" href="assets/css/v2.css?v=healthy-futures-brief-21">
   <link rel="stylesheet" href="assets/css/templates.css?v=shared-16">
   <link rel="stylesheet" href="assets/css/v2-landing.css?v=landing-36">
+  <script>/* Back/forward: open in the language chosen last (hap-lang), not the one in the old address. */
+  (()=>{const fix=()=>{let s=null;try{s=localStorage.getItem('hap-lang');}catch(e){}const u=new URL(location.href);if(['en','hant','hans'].includes(s)&&u.searchParams.get('lang')!==s){u.searchParams.set('lang',s);return u;}};
+  const n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward'){const u=fix();if(u)history.replaceState(history.state,'',u);}
+  addEventListener('pageshow',e=>{if(e.persisted){const u=fix();if(u)location.replace(u);}});})();</script>
   <script type="module" src="assets/js/v2/landing.js?v=landing-36"></script>
 </head>
 <body class="healthy-futures landing-demo lp-dspage" data-home="index.html" data-ds="design-system.html">
